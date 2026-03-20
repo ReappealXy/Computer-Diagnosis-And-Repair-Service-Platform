@@ -40,15 +40,18 @@ ComputerDiagnosisAndRepairServicePlatform/
 
 - **框架**: Spring Boot 3.5.12
 - **Java版本**: JDK 17
-- **数据持久化**: Spring Data JPA
-- **LDAP支持**: Spring Data LDAP
+- **数据库**: MySQL
+- **ORM框架**: MyBatis-Plus 3.5.5
+- **认证授权**: Spring Security + JWT
 - **构建工具**: Maven
 - **简化开发**: Lombok
 
 **主要依赖**:
 - `spring-boot-starter-web`: Web开发
-- `spring-boot-starter-data-jpa`: JPA数据访问
-- `spring-boot-starter-data-ldap`: LDAP集成
+- `mysql-connector-j`: MySQL数据库驱动
+- `mybatis-plus-spring-boot3-starter`: MyBatis-Plus增强ORM
+- `spring-boot-starter-security`: Spring Security安全框架
+- `jjwt`: JWT Token生成和验证
 - `lombok`: 代码简化
 
 ## 项目功能
@@ -63,9 +66,10 @@ ComputerDiagnosisAndRepairServicePlatform/
 
 ### 后端功能模块
 
-- **用户认证**: 基于LDAP的用户认证
+- **用户认证**: 基于JWT的用户登录认证
+- **权限管理**: Spring Security实现角色权限控制
 - **数据服务**: RESTful API接口
-- **数据持久化**: JPA数据存储
+- **数据持久化**: MyBatis-Plus操作MySQL数据库
 
 ## 快速开始
 
@@ -109,8 +113,8 @@ mvn spring-boot:run
 
 ### 后端开发
 
-1. 确保已安装JDK 17
-2. 配置数据库连接和LDAP信息
+1. 确保已安装JDK 17和MySQL数据库
+2. 配置数据库连接信息
 3. 运行主类: `xin.rexy.backend.BackendApplication`
 
 ## 环境配置
@@ -122,8 +126,8 @@ mvn spring-boot:run
 ### 后端配置
 
 在 `backend/src/main/resources/application.properties` 或 `application.yml` 中配置:
-- 数据库连接信息
-- LDAP服务器配置
+- MySQL数据库连接信息
+- JWT密钥配置
 - 其他应用配置
 
 ## 测试
@@ -172,6 +176,8 @@ mvn clean package
 - **响应式设计**: Tailwind CSS实现响应式布局
 - **状态管理**: React Query简化数据请求和缓存
 - **表单验证**: React Hook Form + Zod提供强大的表单处理能力
+- **安全认证**: Spring Security + JWT实现安全的用户认证
+- **高效ORM**: MyBatis-Plus简化数据库操作
 
 ## 许可证
 
